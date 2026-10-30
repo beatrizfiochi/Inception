@@ -1,0 +1,19 @@
+# project name (otherwise compose uses the folder name "srcs")
+name: inception
+
+# services are the project containers list
+services:
+  nginx:
+    container_name: nginx
+    build: requirements/nginx
+    image: nginx:inception # name:tag
+    ports:
+      - "443:443"
+    networks:
+      - inception
+    restart: unless-stopped # restart in case of a crash
+
+# create the network
+networks:
+  inception:
+    driver: bridge # network type > bridge is a private virtual network
