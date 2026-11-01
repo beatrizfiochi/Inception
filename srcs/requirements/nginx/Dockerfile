@@ -7,6 +7,9 @@ EXPOSE 443
 # app dependencies: nginx installation (run while building)
 RUN apt-get update && apt-get install -y nginx openssl
 
+# remove welcome nginx page
+RUN rm -f /var/www/html/index.nginx-debian.html
+
 # generate the SSL certificate
 RUN mkdir -p /etc/nginx/ssl && \
     openssl req -x509 -nodes -days 365 -newkey rsa:2048 \

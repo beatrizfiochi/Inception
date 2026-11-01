@@ -11,6 +11,10 @@ services:
       - "443:443"
     networks:
       - inception
+    volumes:
+      - wordpress_data:/var/www/html
+    depends_on:
+      - wordpress
     restart: unless-stopped # restart in case of a crash
 
   mariadb:
@@ -46,6 +50,8 @@ services:
     depends_on:
       mariadb:
         condition: service_healthy
+    volumes:
+      - wordpress_data:/var/www/html
     restart: unless-stopped # restart in case of a crash
 
 # create the network
@@ -71,4 +77,9 @@ volumes:
       type: none
       o: bind
       device: /home/bfiochi-/data/mariadb
-
+  wordpress_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/bfiochi-/data/wordpress

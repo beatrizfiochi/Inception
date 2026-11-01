@@ -4,7 +4,7 @@ DATA_DIR = /home/bfiochi-/data
 all: up
 
 up:
-	mkdir -p $(DATA_DIR)/mariadb
+	mkdir -p $(DATA_DIR)/mariadb $(DATA_DIR)/wordpress
 	$(COMPOSE) up -d --build
 
 down:
