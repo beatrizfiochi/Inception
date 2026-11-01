@@ -1,8 +1,10 @@
-COMPOSE = docker compose -f srcs/docker-compose.yml
+COMPOSE  = docker compose -f srcs/docker-compose.yml
+DATA_DIR = /home/bfiochi-/data
 
 all: up
 
 up:
+	mkdir -p $(DATA_DIR)/mariadb
 	$(COMPOSE) up -d --build
 
 down:
@@ -11,6 +13,9 @@ down:
 clean:
 	$(COMPOSE) down --rmi all --volumes
 
+fclean: clean
+	sudo rm -rf $(DATA_DIR)
+
 re: clean all
 
-.PHONY: all up down clean re
+.PHONY: all up down clean fclean re

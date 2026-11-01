@@ -23,6 +23,8 @@ services:
       - db_root_password
     networks:
       - inception
+    volumes:
+      - mariadb_data:/var/lib/mysql
     restart: unless-stopped # restart in case of a crash
 
 # create the network
@@ -35,3 +37,13 @@ secrets:
     file: ../secrets/db_password.txt
   db_root_password:
     file: ../secrets/db_root_password.txt
+
+# named volumes
+volumes:
+  mariadb_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/bfiochi-/data/mariadb
+
