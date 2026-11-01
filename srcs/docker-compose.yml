@@ -13,7 +13,25 @@ services:
       - inception
     restart: unless-stopped # restart in case of a crash
 
+  mariadb:
+    container_name: mariadb
+    build: requirements/mariadb
+    image: mariadb:inception # name:tag
+    env_file: .env # load env variables
+    secrets:
+      - db_password
+      - db_root_password
+    networks:
+      - inception
+    restart: unless-stopped # restart in case of a crash
+
 # create the network
 networks:
   inception:
     driver: bridge # network type > bridge is a private virtual network
+
+secrets:
+  db_password:
+    file: ../secrets/db_password.txt
+  db_root_password:
+    file: ../secrets/db_root_password.txt

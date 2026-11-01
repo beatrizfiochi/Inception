@@ -1,0 +1,5 @@
+# environment variables
+srcs/.env
+
+# passwords (docker secrets)
+secrets/

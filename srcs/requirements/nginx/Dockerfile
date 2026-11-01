@@ -1,6 +1,7 @@
 # initial image
 FROM debian:bookworm
 
+# port documentation
 EXPOSE 443
 
 # app dependencies: nginx installation (run while building)
