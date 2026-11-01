@@ -20,5 +20,5 @@ COPY tools/init.sh /usr/local/bin/init.sh
 # execution permission
 RUN chmod +x /usr/local/bin/init.sh
 
-# define what will run during the initialization
+# define what will run during the initialization (the script)
 ENTRYPOINT ["/usr/local/bin/init.sh"]
