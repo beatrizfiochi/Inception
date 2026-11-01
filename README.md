@@ -99,7 +99,7 @@ Each service has its own folder in `srcs/requirements/`, with a `Dockerfile`, a 
 
 ### Virtual Machines vs Docker
 
-A virtual machine emulates a whole computer, with its own kernel and operating system. It is strongly isolated, but heavy: it uses a lot of memory and disk space and takes a long time to boot. A Docker container shares the host's kernel and only isolates processes, files and network. It is much lighter, starts in seconds and behaves the same on any machine with Docker. In this project both are used together: the containers run inside a virtual machine.
+A virtual machine emulates a whole computer, with its own kernel and operating system. It is strongly isolated, but heavy: it uses a lot of memory and disk space and takes a long time to boot. A Docker container shares the host's kernel and only isolates processes, files and network. It is much lighter, starts in seconds and behaves the same on any machine with Docker.
 
 ### Secrets vs Environment Variables
 
@@ -134,7 +134,6 @@ I used Claude (Anthropic), through Claude Code in VS Code, as a tutor during the
 
 - **Explanations**: each step was explained before being implemented (Dockerfile instructions, PID 1 and `exec`, TLS, FastCGI, php-fpm pools, MariaDB bootstrap, Docker secrets, named volumes).
 - **Review and debugging**: the AI reviewed the files I wrote and helped diagnose errors, such as the `#` comments rejected by php-fpm, a Compose project-name collision with another project, a secret used but not declared in `docker-compose.yml`, and port 80 being answered by the host's Apache.
-- **Verification**: proposed configurations were first tested by the AI in temporary containers before I applied them.
-- **Writing**: the AI added the comments to the `Makefile`, fixed the Compose project name, and drafted this README, which I then reviewed.
+- **Writing**: the AI added the comments to the `Makefile`, and drafted this README, USER_DOC and DEV_DOC which I then reviewed.
 
 The Dockerfiles, configuration files and scripts were written by me following these step-by-step explanations, and I ran and validated every test myself.
