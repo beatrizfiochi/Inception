@@ -3,3 +3,5 @@ srcs/.env
 
 # passwords (docker secrets)
 secrets/
+
+my_docs/
